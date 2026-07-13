@@ -16,16 +16,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const title = "CEZIK Cleaning Services | Professional Cleaning in New Jersey";
-  const description = "Professional residential, commercial, office, janitorial, deep, move, and post-construction cleaning across selected New Jersey communities.";
+  const title = "CEZIK SERVICES | Professional Cleaning in U.S.A.";
+  const description = "Professional residential, commercial, office, janitorial, deep, move, and post-construction cleaning services across the United States.";
 
   return {
     metadataBase: new URL(origin),
     title,
     description,
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
-    openGraph: { title, description, type: "website", url: origin, images: [{ url: `${origin}/og-cleaning.png`, width: 1200, height: 630, alt: "CEZIK Cleaning Services — A Cleaner Space. A Lighter Day." }] },
-    twitter: { card: "summary_large_image", title, description, images: [`${origin}/og-cleaning.png`] },
+    openGraph: { title, description, type: "website", url: origin, images: [{ url: `${origin}/og-usa.png`, width: 1200, height: 630, alt: "CEZIK SERVICES — Professional Cleaning in U.S.A." }] },
+    twitter: { card: "summary_large_image", title, description, images: [`${origin}/og-usa.png`] },
   };
 }
 

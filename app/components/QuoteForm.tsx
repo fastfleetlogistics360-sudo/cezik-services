@@ -11,7 +11,7 @@ export default function QuoteForm() {
     window.setTimeout(() => setState("done"), 500);
   }
 
-  if (state === "done") return <div className="form-success" role="status"><span>✓</span><h3>Your details are ready.</h3><p>Thank you for your interest in CEZIK Cleaning Services. To complete your request now, please call <a href="tel:+19735248257">(973) 524 8257</a>.</p><button className="text-link" type="button" onClick={() => setState("idle")}>Start another enquiry</button></div>;
+  if (state === "done") return <div className="form-success" role="status"><span>✓</span><h3>Your details are ready.</h3><p>Thank you for your interest in CEZIK SERVICES. To complete your request now, please call <a href="tel:+19735248257">(973) 524 8257</a>.</p><button className="text-link" type="button" onClick={() => setState("idle")}>Start another enquiry</button></div>;
 
   return (
     <form className="quote-form" onSubmit={submit}>
