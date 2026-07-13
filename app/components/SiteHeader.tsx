@@ -6,9 +6,9 @@ import { navItems } from "../data";
 
 export function Brand({ light = false }: { light?: boolean }) {
   return (
-    <Link className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="CEZIK Services home">
+    <Link className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="CEZIK Cleaning Services home">
       <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span className="brand-words"><strong>CEZIK</strong><small>Services</small></span>
+      <span className="brand-words"><strong>CEZIK</strong><small>Cleaning Services</small></span>
     </Link>
   );
 }
@@ -37,7 +37,7 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           {navItems.map(([label, href], index) => <Link href={href} onClick={() => setOpen(false)} key={href}><small>0{index + 1}</small><span>{label}</span><b>↗</b></Link>)}
           <Link className="mobile-quote" href="/#contact" onClick={() => setOpen(false)}><small>08</small><span>Request a Quote</span><b>↗</b></Link>
         </nav>
-        <div className="menu-contact"><span>Serving selected communities across New Jersey</span><a href="tel:+19735248257">(973) 524 8257</a></div>
+        <div className="menu-contact"><span>Professional cleaning across selected New Jersey communities</span><a href="tel:+19735248257">(973) 524 8257</a></div>
       </div>
     </header>
   );

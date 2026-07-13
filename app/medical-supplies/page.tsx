@@ -1,9 +1,0 @@
-import type { Metadata } from "next";
-import InteriorShell from "../components/InteriorShell";
-import { medicalCategories } from "../data";
-
-export const metadata: Metadata = { title: "Medical & Healthcare Supplies | CEZIK Services", description: "Enquire about PPE, disposable medical products, patient-care, home healthcare, facility, clinic, sanitation, and bulk supplies." };
-
-export default function MedicalPage() {
-  return <InteriorShell eyebrow="CEZIK Medical" title="Dependable supplies for everyday care." intro="A quote-based supply service for clinics, facilities, caregivers, businesses, and households—focused on practical essentials and responsive support."><div className="content-grid" id="categories">{medicalCategories.map(([name, text], i) => <article className="content-card" key={name}><span className="eyebrow emerald"><span />Category {String(i + 1).padStart(2, "0")}</span><h3>{name}</h3><p>{text}</p></article>)}</div><div className="faq-list" id="process"><p className="eyebrow emerald"><span /> Supply process</p><details><summary>How do I request product information or a quote?</summary><p>Share the product category, preferred specifications, quantity, timing, and delivery or service area. The team will review availability and discuss next steps.</p></details><details><summary>Can CEZIK support bulk or recurring supply needs?</summary><p>Bulk and repeat requests are welcome. Availability, quantities, timing, and fulfillment arrangements are confirmed during the quote process.</p></details><details><summary>Is this an online pharmacy?</summary><p>No. CEZIK Medical is presented as an enquiry-based source for medical, safety, care, and facility essentials; the site does not offer prescription drugs or controlled substances.</p></details></div></InteriorShell>;
-}
