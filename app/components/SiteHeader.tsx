@@ -8,7 +8,7 @@ export function Brand({ light = false }: { light?: boolean }) {
   return (
     <Link className={`brand ${light ? "brand-light" : ""}`} href="/" aria-label="CEZIK Services home">
       <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span className="brand-words"><strong>CEZIK SERVICES</strong><small>Professional Cleaning</small></span>
+      <span className="brand-words"><strong>CEZIK SERVICES</strong></span>
     </Link>
   );
 }
