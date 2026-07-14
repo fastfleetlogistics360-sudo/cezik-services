@@ -1,16 +1,7 @@
-import { Brand } from "./SiteHeader";
+import { MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { Brand } from "./SiteHeader";
 
 export default function SiteFooter() {
-  return (
-    <footer>
-      <div className="shell footer-main">
-        <div className="footer-brand-block"><Brand light /><p>Professional residential, commercial, janitorial, and specialty cleaning for homes, businesses, and facilities across the U.S.A.</p></div>
-        <nav aria-label="Cleaning links"><strong>Cleaning Services</strong><Link href="/cleaning-services#residential">Residential Cleaning</Link><Link href="/cleaning-services#commercial">Commercial Cleaning</Link><Link href="/cleaning-services#specialty">Specialty Cleaning</Link></nav>
-        <nav aria-label="Company links"><strong>Company</strong><Link href="/about">About CEZIK</Link><Link href="/#industries">Industries We Serve</Link><Link href="/#service-areas">Service Areas</Link></nav>
-        <div className="footer-contact"><strong>New Jersey Branch</strong><a href="tel:+19735248257">(973) 524 8257</a><p>10 Troy Court<br />Maplewood, NJ 07040</p></div>
-      </div>
-      <div className="shell footer-bottom"><span>© {new Date().getFullYear()} CEZIK SERVICES</span><span>Professional Cleaning in U.S.A.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span></div>
-    </footer>
-  );
+  return <footer><div className="shell footer-main"><div className="footer-brand-block"><Brand light /><p>Professional residential, commercial, and specialized cleaning for homes, businesses, rentals, properties, and facilities across the United States.</p><strong className="footer-motto">Spotless is Our Watchword.</strong></div><nav aria-label="Main footer links"><strong>Explore</strong><Link href="/about">About CEZIK</Link><Link href="/about/founder">Meet the Founder</Link><Link href="/services">Services</Link><Link href="/gallery">Gallery</Link></nav><nav aria-label="Information links"><strong>Information</strong><Link href="/industries">Industries We Serve</Link><Link href="/service-areas">Service Areas</Link><Link href="/faq">FAQs</Link><Link href="/contact">Contact</Link></nav><div className="footer-contact"><strong>Contact</strong><a href="tel:+19735248257"><Phone size={16} />(973) 524 8257</a><p><MapPin size={16} />10 Troy Court<br />Maplewood, NJ 07040</p><small>Based in New Jersey, serving clients across the United States.</small></div></div><div className="shell footer-bottom"><span>© {new Date().getFullYear()} CEZIK Services LLC</span><span><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms">Terms</Link></span></div></footer>;
 }

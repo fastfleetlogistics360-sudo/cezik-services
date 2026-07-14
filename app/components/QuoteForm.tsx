@@ -1,27 +1,47 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { CheckCircle2, Send } from "lucide-react";
+import { serviceOptions } from "../data";
 
-export default function QuoteForm() {
-  const [state, setState] = useState<"idle" | "sending" | "done">("idle");
+type FormState = "idle" | "sending" | "done" | "error";
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+export default function QuoteForm({ compact = false }: { compact?: boolean }) {
+  const [state, setState] = useState<FormState>("idle");
+  const [message, setMessage] = useState("");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setState("sending");
-    window.setTimeout(() => setState("done"), 500);
+    setMessage("");
+    const form = event.currentTarget;
+    const payload = Object.fromEntries(new FormData(form).entries());
+    try {
+      const response = await fetch("/api/enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Unable to send your request.");
+      form.reset();
+      setState("done");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to send your request.");
+      setState("error");
+    }
   }
 
-  if (state === "done") return <div className="form-success" role="status"><span>✓</span><h3>Your details are ready.</h3><p>Thank you for your interest in CEZIK SERVICES. To complete your request now, please call <a href="tel:+19735248257">(973) 524 8257</a>.</p><button className="text-link" type="button" onClick={() => setState("idle")}>Start another enquiry</button></div>;
+  if (state === "done") return <div className="form-success" role="status"><CheckCircle2 size={52} /><h3>Your request has been sent.</h3><p>Thank you for contacting CEZIK Services. Our team will review your cleaning needs and follow up using the details you provided.</p><button className="text-link" type="button" onClick={() => setState("idle")}>Send another enquiry</button></div>;
 
   return (
-    <form className="quote-form" onSubmit={submit}>
-      <div className="field-row"><label>Full Name<input name="name" autoComplete="name" required /></label><label>Phone Number<input name="phone" type="tel" autoComplete="tel" required /></label></div>
-      <div className="field-row"><label>Email Address<input name="email" type="email" autoComplete="email" required /></label><label>Company or Organization<input name="organization" autoComplete="organization" /></label></div>
-      <div className="field-row"><label>Cleaning Service<select name="type" required defaultValue=""><option value="" disabled>Select a service</option><option>Residential Cleaning</option><option>Commercial Cleaning</option><option>Office Cleaning</option><option>Janitorial Services</option><option>Deep Cleaning</option><option>Move-In or Move-Out Cleaning</option><option>Post-Construction Cleaning</option><option>Customized Cleaning Plan</option></select></label><label>Property Type<input name="category" placeholder="Home, office, facility…" required /></label></div>
-      <div className="field-row"><label>Address or Service Area<input name="area" autoComplete="street-address" /></label><label>Preferred Date<input name="date" type="date" /></label></div>
-      <label>Frequency or project details<textarea name="details" rows={4} placeholder="Tell us about the space, size, preferred schedule, cleaning priorities, or other requirements." required /></label>
-      <button className="button button-emerald" type="submit" disabled={state === "sending"}>{state === "sending" ? "Preparing your request…" : "Request a Quote"}<span>↗</span></button>
-      <small className="form-note">This form prepares your enquiry for follow-up. For immediate assistance, call our team.</small>
+    <form className={`quote-form ${compact ? "quote-form-compact" : ""}`} onSubmit={submit}>
+      <div className="honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div className="field-row"><label>Full name <span>*</span><input name="name" autoComplete="name" required /></label><label>Phone number <span>*</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" required /></label></div>
+      <div className="field-row"><label>Email address <span>*</span><input name="email" type="email" inputMode="email" autoComplete="email" required /></label><label>Cleaning service <span>*</span><select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{serviceOptions.map((service) => <option key={service}>{service}</option>)}</select></label></div>
+      <div className="field-row"><label>State<input name="state" autoComplete="address-level1" /></label><label>City<input name="city" autoComplete="address-level2" /></label></div>
+      <div className="field-row"><label>Property or facility type<input name="property" placeholder="Home, office, rental…" /></label><label>Preferred service date<input name="date" type="date" /></label></div>
+      <label>Frequency<select name="frequency" defaultValue=""><option value="">Choose if applicable</option><option>One-time service</option><option>Weekly</option><option>Every two weeks</option><option>Monthly</option><option>Customized schedule</option></select></label>
+      <label>Project details <span>*</span><textarea name="details" rows={4} placeholder="Tell us about the space, approximate size, cleaning priorities, timing, and anything else we should know." required /></label>
+      {state === "error" && <p className="form-error" role="alert">{message}</p>}
+      <button className="button button-emerald" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending your request…" : "Book an Appointment"}<Send size={17} /></button>
+      <small className="form-note">Your information is sent securely to CEZIK Services for booking follow-up.</small>
     </form>
   );
 }

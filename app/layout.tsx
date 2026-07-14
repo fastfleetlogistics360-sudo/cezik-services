@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
@@ -16,22 +16,24 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const title = "CEZIK SERVICES | Professional Cleaning in U.S.A.";
-  const description = "Professional residential, commercial, office, janitorial, deep, move, and post-construction cleaning services across the United States.";
+  const title = "CEZIK SERVICES";
+  const description = "Residential, commercial, rental, property, facility, post-construction, and after-party cleaning from a New Jersey-based company serving clients across the United States.";
 
   return {
     metadataBase: new URL(origin),
-    title,
+    title: { default: title, template: "%s | CEZIK SERVICES" },
     description,
     icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
-    openGraph: { title, description, type: "website", url: origin, images: [{ url: `${origin}/og-usa.png`, width: 1200, height: 630, alt: "CEZIK SERVICES — Professional Cleaning in U.S.A." }] },
-    twitter: { card: "summary_large_image", title, description, images: [`${origin}/og-usa.png`] },
+    openGraph: { title, description, type: "website", url: origin, siteName: "CEZIK SERVICES", images: [{ url: `${origin}/og-v2.png`, width: 1200, height: 630, alt: "CEZIK SERVICES — Spotless is Our Watchword." }] },
+    twitter: { card: "summary_large_image", title, description, images: [`${origin}/og-v2.png`] },
   };
 }
 
+export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 5 };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${manrope.variable} ${cormorant.variable}`}>{children}</body>
     </html>
   );

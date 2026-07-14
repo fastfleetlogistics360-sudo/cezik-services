@@ -1,5 +1,5 @@
 {
-  "name": "site-creator-vinext-starter",
+  "name": "cezik-services",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -10,14 +10,18 @@
     "build": "next build",
     "start": "next start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@vercel/blob": "^2.6.1",
     "drizzle-orm": "0.45.2",
+    "lucide-react": "^1.24.0",
     "next": "16.2.6",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "resend": "^6.17.2"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.37.1",
