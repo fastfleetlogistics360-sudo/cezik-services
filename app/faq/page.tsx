@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import InteriorShell from "../components/InteriorShell";
 
-export const metadata: Metadata = { title: "Cleaning FAQs | CEZIK Services LLC", description: "Answers to common questions about booking, service areas, cleaning plans, preparation, scheduling, and CEZIK cleaning services." };
+export const metadata: Metadata = { title: "Cleaning FAQs | CEZIK Services LLC", description: "Answers to common questions about booking, service areas, cleaning plans, preparation, scheduling, and CEZIK cleaning services.", alternates: { canonical: "/faq" } };
 const faqs = [
   ["How do I request a cleaning appointment?", "Complete the booking form with your contact information, location, service type, preferred date, and project details. CEZIK will review the request and follow up to discuss availability and scope."],
   ["Does CEZIK serve areas outside New Jersey?", "Yes. CEZIK Services LLC is based in New Jersey and serves clients across the United States. Availability may vary by location and project requirements."],

@@ -5,7 +5,7 @@ import Icon from "../components/Icons";
 import InteriorShell from "../components/InteriorShell";
 import { values } from "../data";
 
-export const metadata: Metadata = { title: "About CEZIK Services LLC | Nationwide Cleaning", description: "Discover CEZIK Services LLC, a New Jersey-based residential and commercial cleaning company serving clients across the United States." };
+export const metadata: Metadata = { title: "About CEZIK Services LLC | Nationwide Cleaning", description: "Discover CEZIK Services LLC, a New Jersey-based residential and commercial cleaning company serving clients across the United States.", alternates: { canonical: "/about" } };
 
 export default function AboutPage() {
   return <InteriorShell eyebrow="About CEZIK" title="Cleaning with purpose. Service with integrity." intro="CEZIK Services LLC delivers residential and commercial cleaning with professionalism, consistency, reliability, and close attention to detail."><div className="story-grid"><div><p className="eyebrow"><span />Our company</p><h2>A trusted partner for cleaner spaces.</h2></div><div className="prose"><p>CEZIK Services LLC is committed to making professional cleaning easier to arrange and more dependable to experience. We support homes, workplaces, rentals, properties, facilities, projects, and events with cleaning plans shaped around real client needs.</p><p>Based in New Jersey and serving clients across the United States, CEZIK combines organized support with a customer-first approach. Our standard is expressed in a simple motto: <strong>“Spotless is Our Watchword.”</strong></p></div></div>

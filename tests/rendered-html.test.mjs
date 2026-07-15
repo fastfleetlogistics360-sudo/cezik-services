@@ -38,3 +38,28 @@ test("admin writes remain authenticated and server-side", async () => {
   assert.match(contentRoute, /requestIsAdmin/);
   assert.match(uploadRoute, /requestIsAdmin/);
 });
+
+test("the XML sitemap lists canonical public pages and the founder profile", async () => {
+  const [sitemap, seo] = await Promise.all([read("app/sitemap.ts"), read("app/seo.ts")]);
+  assert.match(seo, /https:\/\/www\.cezikservices\.com/);
+  assert.match(sitemap, /\/about\/founder/);
+  assert.match(sitemap, /\/privacy-policy/);
+  assert.doesNotMatch(sitemap, /\/admin|\/api|\/cleaning-services|\["\/privacy"/);
+});
+
+test("robots advertises the sitemap and protects private routes", async () => {
+  const robots = await read("app/robots.ts");
+  assert.match(robots, /\/sitemap\.xml/);
+  assert.match(robots, /\/admin\//);
+  assert.match(robots, /\/api\//);
+});
+
+test("founder and organization structured data are connected", async () => {
+  const [home, founder] = await Promise.all([read("app/page.tsx"), read("app/about/founder/page.tsx")]);
+  assert.match(home, /"@type": "Organization"/);
+  assert.match(home, /founder:/);
+  assert.match(founder, /"@type": "ProfilePage"/);
+  assert.match(founder, /"@type": "Person"/);
+  assert.match(founder, /Shulamite Ngozi Ogunbor/);
+  assert.match(founder, /Founder and Chief Executive Officer/);
+});

@@ -1,18 +1,52 @@
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroSlider from "./components/HeroSlider";
 import Icon from "./components/Icons";
+import JsonLd from "./components/JsonLd";
 import QuoteForm from "./components/QuoteForm";
 import SiteFooter from "./components/SiteFooter";
 import { featuredServices, industries } from "./data";
 import { getSiteContent } from "./lib/site-content";
+import { FOUNDER_NAME, SITE_NAME, SITE_URL } from "./seo";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "CEZIK Services LLC",
+  alternateName: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.svg`,
+  image: `${SITE_URL}/og-v2.png`,
+  description: "A New Jersey-based residential and commercial cleaning company serving clients across the United States.",
+  slogan: "Spotless is Our Watchword.",
+  telephone: "+1-973-524-8257",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "10 Troy Court",
+    addressLocality: "Maplewood",
+    addressRegion: "NJ",
+    postalCode: "07040",
+    addressCountry: "US",
+  },
+  areaServed: { "@type": "Country", name: "United States" },
+  founder: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/about/founder#person`,
+    name: FOUNDER_NAME,
+    jobTitle: "Founder and Chief Executive Officer",
+    url: `${SITE_URL}/about/founder`,
+  },
+};
 
 export default async function Home() {
   const content = await getSiteContent();
-  return <main><HeroSlider slides={content.slides} /><section className="trust-strip"><div className="shell trust-inner"><p>Spotless is<br /><strong>Our Watchword.</strong></p><div className="trust-items"><span><CheckCircle2 size={18} />Detail-focused care</span><span><CheckCircle2 size={18} />Flexible cleaning plans</span><span><CheckCircle2 size={18} />Responsive support</span></div></div></section>
+  return <main><JsonLd data={organizationSchema} /><HeroSlider slides={content.slides} /><section className="trust-strip"><div className="shell trust-inner"><p>Spotless is<br /><strong>Our Watchword.</strong></p><div className="trust-items"><span><CheckCircle2 size={18} />Detail-focused care</span><span><CheckCircle2 size={18} />Flexible cleaning plans</span><span><CheckCircle2 size={18} />Responsive support</span></div></div></section>
 
   <section className="section intro"><div className="shell intro-grid"><div><p className="eyebrow"><span />About CEZIK</p><h2>Cleaning with purpose.<br /><em>Service with integrity.</em></h2></div><div className="intro-copy"><p>CEZIK Services LLC is a trusted residential and commercial cleaning company committed to professionalism, integrity, consistency, reliability, and close attention to detail.</p><p>Based in New Jersey, we serve clients across the United States with practical cleaning plans shaped around each space and project.</p><Link className="text-link" href="/about">Discover our story <ArrowRight size={16} /></Link></div></div></section>
 
